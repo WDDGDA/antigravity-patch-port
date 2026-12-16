@@ -1,0 +1,143 @@
+{
+  "candidate_sha256": "91f6cd80364a23a607d5a07d3a02e90a98be7cd844dbbc9b5b8d338dcfd94a4e",
+  "gc_stress": false,
+  "model_tasks_sent": 0,
+  "installed": false,
+  "accepted": true,
+  "checks": {
+    "l14a_startup_first_tick_stays_ui_only": "producer-checked",
+    "sqlite_and_pb_initial_create": "producer-checked",
+    "new_session_page_size_4096": "producer-checked",
+    "new_sessions_preserve_secondary_indexes": "producer-checked",
+    "l14a_realtime_subscriber_push_zero_disk_io": "producer-checked",
+    "l14a_non_explicit_update_stays_unflushed_past_35s": "producer-checked",
+    "l14d_sqlite_idle_1800s_and_clean_delete": "producer-checked",
+    "l14a_empty_dirty_graceful_shutdown_flushes_both": "producer-checked",
+    "l14a_graceful_shutdown_flushes_pending_summaries": "producer-checked",
+    "concurrent_summaries_are_sqlite_durable": "producer-checked",
+    "pb_deduplicated_on_identical_summary": "producer-checked",
+    "pb_restart_loads_all_saved_summaries": "producer-checked",
+    "sqlite_restart_loads_all_saved_summaries": "producer-checked",
+    "existing_session_indexes_preserved_on_connection": "producer-checked",
+    "sqlite_writer_lock_recovery_without_resubmission": "producer-checked",
+    "locked_update_cannot_resurrect_after_delete": "producer-checked",
+    "http_accept_rst_burst_survival": "producer-checked",
+    "clearcut_no_upstream_attempts": "producer-checked",
+    "l12_archive_immediate_flush_and_hardkill_survival": "producer-checked",
+    "l12_pinned_starred_title_immediate_flush_and_hardkill_survival": "producer-checked",
+    "l12_delete_immediate_flush_and_hardkill_survival": "producer-checked",
+    "l10_wal_3800_and_fts5_zero_growth": "producer-checked",
+    "l13_pruned_gen_metadata_and_steps_rpc_compatible": "producer-checked",
+    "l14b_skip_transcript_chunks_verified": "producer-checked",
+    "l14a_fresh_cold_start_empty_dirty_shutdown": "producer-checked",
+    "l14a_persist_ro_pb_error_recovery": "producer-checked",
+    "l14c_agentapi_bat_create_hit_corrupt_heal": "producer-checked",
+    "l14e_csrf_authorize_log_silenced": "producer-checked",
+    "l14e_print_debug_info_fields_offline_note": "unverified (requires upstream Code Assist HTTPS response; statically verified entry ret+7B nop)",
+    "go_runtime_survives_current_cases": "producer-checked",
+    "l15_loaded_ttl_bytes_and_gomemlimit_runtime": {
+      "status": "producer-checked",
+      "gomemlimit_env": "1536MiB",
+      "loaded_bytes_verified": {
+        "step_cache_ttl_fm": true,
+        "gen_metadata_cache_ttl_fm": true
+      },
+      "default_gen_metadata_ttl_seconds": 600,
+      "default_step_cache_ttl_seconds": 1800
+    },
+    "l14c_native_240_note": "verified natively via 2.40.0 utils.hasValidAgentAPIShim across all 7 scenarios",
+    "l4b_native_240_note": "verified natively via 2.40.0 synchronous UpsertBatch/Delete + flushBatchWithFinal.func2 retry/backoff",
+    "l15_live_600s_1800s_idle_eviction_note": "unverified offline (requires >600s/1800s live idle window post-swap; static disassembly + truth-table + loaded memory bytes + GOMEMLIMIT=1536MiB runtime verified)"
+  },
+  "owned_processes_released": true,
+  "l14a_no_flush_window_seconds": 39.39,
+  "l14a_realtime_ui_evidence": {
+    "push1_latency_seconds": 0.391,
+    "push2_latency_seconds": 0.985,
+    "push3_post_idle_close_latency_seconds": 0.985,
+    "no_disk_flush_window_seconds": 39.39,
+    "summary_wal_closed_by_30s_pool_idle": true,
+    "pb_unmodified": true,
+    "sqlite_zero_writes_verified": true
+  },
+  "l14d_idle_evidence": {
+    "idle_seconds": 39.39,
+    "wal_valid_before": 10,
+    "wal_valid_after": 10,
+    "deleted_cleanly_while_open": true
+  },
+  "gc_events": 0,
+  "pb_count_tag": 2,
+  "graceful_exit_code": 0,
+  "l14a_empty_dirty_shutdown_evidence": {
+    "concurrent_ui_push_latency_seconds": 0.579,
+    "disk_unmodified_after_ui_tick_and_idle_wait": true,
+    "flushed_sqlite_and_pb_on_graceful_exit": true
+  },
+  "lock_evidence": {
+    "observation_seconds": 0.0,
+    "database_locked_log_delta": 1,
+    "recovery_seconds": 2.547
+  },
+  "delete_lock_evidence": {
+    "update_error_delta": 1,
+    "delete_error_delta": 1
+  },
+  "l10_wal_fts_evidence": {
+    "past_1000_valid": 1377,
+    "max_valid_before_3800_chk": 3787,
+    "post_chk_valid": 51,
+    "v1_search_hits": 1,
+    "has_conversations_fts": false,
+    "log_mentions_conversation_search": false
+  },
+  "l14b_transcript_evidence": {
+    "forked_cascade_id": "082b93f6-9ffe-44b8-ab6a-094bb06c449c",
+    "transcript_lines": 2,
+    "transcript_full_lines": 2,
+    "chunk_files_count": 0,
+    "all_brain_chunk_files_after_append": 0,
+    "fork_brain_files": [
+      ".system_generated/logs/transcript.jsonl",
+      ".system_generated/logs/transcript_full.jsonl"
+    ]
+  },
+  "l14a_edge_recovery_evidence": {
+    "cold_start_ui_push_latency_seconds": 0.062,
+    "cold_start_disk_empty_before_exit": true,
+    "cold_start_flushed_both_on_exit": true,
+    "cold_start_exit_code": 0,
+    "ro_pb_persist_error_observed": true,
+    "ro_pb_recovery_seconds": 2.734,
+    "gc_events": 0,
+    "csrf_telemetry_log_hits": 0
+  },
+  "l14c_l14e_sidecar_evidence": {
+    "runs_observed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bat_bytes": 117,
+    "readonly_hit_path_mtime_unchanged": true,
+    "same_length_1byte_flip_healed": true,
+    "empty_bat_healed": true,
+    "corrupted_bat_healed": true,
+    "readonly_corrupt_write_error_survived": true,
+    "post_heal_hit_mtime_unchanged": true,
+    "scoped_rpc_attempts": 28,
+    "scoped_rpc_http_200": 28,
+    "csrf_telemetry_log_hits": 0,
+    "exit_code": 0,
+    "gc_events": 0
+  },
+  "csrf_telemetry_log_hits": 0,
+  "elapsed_seconds": 145.59,
+  "version": "2.40.0",
+  "layer_count": 15,
+  "gomemlimit_env": "1536MiB"
+}

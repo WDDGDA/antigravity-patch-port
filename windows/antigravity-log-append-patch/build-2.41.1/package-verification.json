@@ -1,0 +1,34 @@
+{
+  "target_version": "2.41.1",
+  "installer_path": "C:\\antigravity-patch-port\\antigravity-log-append-patch\\build-2.41.1\\Antigravity-x64.2.41.1.exe",
+  "installer_size": 188742048,
+  "installer_sha256": "18A2027706DBF7F556FBFAEA71AD50F1CC8CB9508D4B10D3B2AE698A9F8F053E",
+  "installer_sha512_b64": "Be3LhgTCffVpXopNvN4DvyIONB6aXAXJtbLvUaZJ4lhyk4pSVOy3E05W6tqx/3esfyQ0z28qm9lGhqemXujZfQ==",
+  "update_info_sha512_match": true,
+  "installer_version_info": {
+    "ProductVersion": "2.41.1",
+    "FileVersion": "2.41.1"
+  },
+  "antigravity_exe_version_info": {
+    "ProductVersion": "2.41.1.0",
+    "FileVersion": "2.41.1"
+  },
+  "antigravity_exe_sha256": "5A0ABFA550C7D39C2BAB3BEE5442DC98CDDCFF74051D1A4482DC2BD644296CB4",
+  "electron_version": "44.9.1",
+  "electron_fuses": {
+    "fuse_version": 1,
+    "fuse_count": 9,
+    "fuse_values": "101100011",
+    "EnableEmbeddedAsarIntegrityValidation": "0"
+  },
+  "language_server_original_path": "C:\\antigravity-patch-port\\antigravity-log-append-patch\\build-2.41.1\\language_server.original.exe",
+  "language_server_original_size": 239346328,
+  "language_server_original_sha256": "2785DAF651946782E1831D1CA6E4AD27ADE7CE709C6A31A6CDFD430D3259F9E8",
+  "app_asar_official_path": "C:\\antigravity-patch-port\\antigravity-log-append-patch\\build-2.41.1\\app.asar.official",
+  "app_asar_official_size": 7675748,
+  "app_asar_official_sha256": "E9B27E4583B0809D7A9B209B09553BB65B31BEB0E8B9EBC1857CA0A85FE1F123",
+  "archive_file_count": 491,
+  "previous_full_installer": "C:\\antigravity-patch-port\\antigravity-log-append-patch\\build-2.40.0\\Antigravity-x64.2.40.0.exe",
+  "previous_full_installer_exists": true,
+  "previous_full_installer_sha256": "303A0BA884FF7D4CA9B286F792E52B1A0A31CBF2DA6389F5D50301F6EF24CD40"
+}

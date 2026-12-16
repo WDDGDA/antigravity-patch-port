@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Antigravity DB Rings</title>
+<style>
+  :root {
+    --surface: #FFFDF7;
+    --surface-sub: #F8F5EC;
+    --row-hover: #F3EFE3;
+    --border: rgba(67, 81, 85, 0.15);
+    --divider: rgba(67, 81, 85, 0.09);
+    --shadow-orb: 0 1px 3px rgba(36, 48, 52, 0.10), 0 2px 6px -1px rgba(36, 48, 52, 0.10);
+    --shadow-panel: 0 1px 2px rgba(36, 48, 52, 0.08), 0 6px 14px -4px rgba(36, 48, 52, 0.14);
+    --ink: #243034;
+    --ink-secondary: #586E75;
+    --ink-muted: #7B8A8E;
+    --red: #C93B47;
+    --red-track: rgba(201, 59, 71, 0.16);
+    --red-soft: rgba(201, 59, 71, 0.10);
+    --blue: #2F6FD0;
+    --blue-track: rgba(47, 111, 208, 0.16);
+    --blue-soft: rgba(47, 111, 208, 0.10);
+    --bar-track: rgba(67, 81, 85, 0.10);
+    --calm-bar: rgba(67, 81, 85, 0.34);
+    --hover-wash: rgba(67, 81, 85, 0.08);
+  }
+
+  body.dark {
+    --surface: #1B1D22;
+    --surface-sub: #21242B;
+    --row-hover: #252932;
+    --border: rgba(255, 255, 255, 0.11);
+    --divider: rgba(255, 255, 255, 0.08);
+    --shadow-orb: 0 1px 3px rgba(0, 0, 0, 0.34), 0 2px 6px -1px rgba(0, 0, 0, 0.38);
+    --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.30), 0 6px 14px -4px rgba(0, 0, 0, 0.44);
+    --ink: #F2F4F8;
+    --ink-secondary: #A6B0BF;
+    --ink-muted: #7C8594;
+    --red: #E85D68;
+    --red-track: rgba(232, 93, 104, 0.22);
+    --red-soft: rgba(232, 93, 104, 0.14);
+    --blue: #5A9BF6;
+    --blue-track: rgba(90, 155, 246, 0.22);
+    --blue-soft: rgba(90, 155, 246, 0.14);
+    --bar-track: rgba(255, 255, 255, 0.10);
+    --calm-bar: rgba(255, 255, 255, 0.32);
+    --hover-wash: rgba(255, 255, 255, 0.09);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    width: 100%;
+    height: 100%;
+  }
+
+  .orb-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .orb-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-orb);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+    touch-action: none;
+  }
+
+  .orb-btn:hover {
+    transform: scale(1.04);
+  }
+
+  .orb-btn:active,
+  .orb-btn.dragging {
+    cursor: grabbing;
+    transform: scale(0.96);
+  }
+
+  .orb-svg {
+    width: 38px;
+    height: 38px;
+    transform: rotate(-90deg);
+    display: block;
+    pointer-events: none;
+  }
+
+  .ring-track,
+  .ring-arc {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .ring-arc {
+    transition: stroke-dashoffset 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ring-red-track {
+    stroke: var(--red-track);
+    stroke-width: 2.7;
+  }
+
+  .ring-red-arc {
+    stroke: var(--red);
+    stroke-width: 2.7;
+  }
+
+  .ring-blue-track {
+    stroke: var(--blue-track);
+    stroke-width: 2.5;
+  }
+
+  .ring-blue-arc {
+    stroke: var(--blue);
+    stroke-width: 2.5;
+  }
+
+  .orb-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .orb-center.is-over {
+    color: var(--red);
+    font-size: 11px;
+  }
+
+  .orb-center.is-fill {
+    color: var(--blue);
+    font-size: 9px;
+  }
+
+  .orb-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+    opacity: 0.7;
+  }
+
+  .panel-shell {
+    width: 100%;
+    height: 100%;
+    padding: 10px 14px 20px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-panel);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: panelPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes panelPop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .panel-head {
+    padding: 12px 14px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .head-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .mini-ring-badge {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .close-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .close-btn:hover {
+    background: var(--hover-wash);
+    color: var(--ink);
+  }
+
+  .metrics-line {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
+  }
+
+  .metric-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .metric-val {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .metric-val.red { color: var(--red); }
+  .metric-val.blue { color: var(--blue); }
+
+  .tabs-bar {
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .tab-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 7px 1px 8px 1px;
+    cursor: pointer;
+    transition: color 120ms ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--ink);
+  }
+
+  .list-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 76px;
+  }
+
+  .list-body::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .list-body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+  }
+
+  .empty-state {
+    padding: 24px 14px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .project-group {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .project-head {
+    padding: 8px 14px 5px 14px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .project-group:not(:first-child) .project-head {
+    border-top: 1px solid var(--divider);
+  }
+
+  .project-name {
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-stats {
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .project-items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .conv-row {
+    width: 100%;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid var(--divider);
+    background: transparent;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+    flex-shrink: 0;
+    transition: background-color 120ms ease;
+  }
+
+  .list-body > .conv-row:last-child,
+  .project-items .conv-row:last-child {
+    border-bottom: none;
+  }
+
+  .conv-row:hover {
+    background: var(--row-hover);
+  }
+
+  .conv-main {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .conv-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .conv-sub {
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .conv-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .size-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 58px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .size-num {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .size-num.over { color: var(--red); }
+  .size-num.filling { color: var(--blue); }
+
+  .size-bar {
+    width: 54px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--bar-track);
+    overflow: hidden;
+  }
+
+  .size-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--calm-bar);
+  }
+
+  .size-bar-fill.over { background: var(--red); }
+  .size-bar-fill.filling { background: var(--blue); }
+
+  .row-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .copy-tag:hover {
+    background: var(--hover-wash);
+    color: var(--ink);
+  }
+
+  .archive-tag:hover:not(:disabled) {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  .archive-tag:disabled {
+    opacity: 0.45;
+    cursor: wait;
+  }
+
+  .panel-footer {
+    padding: 7px 14px 8px 14px;
+    border-top: 1px solid var(--divider);
+    background: var(--surface-sub);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--ink-muted);
+    gap: 8px;
+  }
+
+  .footer-hint-text {
+    white-space: nowrap;
+  }
+
+  .footer-status {
+    color: var(--blue);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .footer-error {
+    color: var(--red);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .footer-threshold {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb-btn,
+    .ring-arc,
+    .panel,
+    .close-btn,
+    .tab-btn,
+    .conv-row,
+    .icon-btn {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="orbStage" class="orb-stage">
+    <div id="orbBtn" class="orb-btn" title="点击展开对话占用详情，拖拽可移动并贴边吸附">
+      <svg class="orb-svg" viewBox="0 0 42 42" aria-hidden="true">
+        <circle class="ring-track ring-red-track" cx="21" cy="21" r="15.5"></circle>
+        <circle id="orbRedArc" class="ring-arc ring-red-arc" cx="21" cy="21" r="15.5"></circle>
+        <circle class="ring-track ring-blue-track" cx="21" cy="21" r="11.3"></circle>
+        <circle id="orbBlueArc" class="ring-arc ring-blue-arc" cx="21" cy="21" r="11.3"></circle>
+      </svg>
+      <div id="orbCenter" class="orb-center"></div>
+    </div>
+  </div>
+
+  <div id="panelShell" class="panel-shell hidden">
+    <div id="panel" class="panel hidden">
+      <div class="panel-head">
+        <div class="head-top">
+          <div class="head-brand">
+            <div class="mini-ring-badge">
+              <svg viewBox="0 0 28 28" width="20" height="20" style="transform: rotate(-90deg)" aria-hidden="true">
+                <circle class="ring-track ring-red-track" cx="14" cy="14" r="10.5"></circle>
+                <circle id="miniRedArc" class="ring-arc ring-red-arc" cx="14" cy="14" r="10.5"></circle>
+                <circle class="ring-track ring-blue-track" cx="14" cy="14" r="7.2"></circle>
+                <circle id="miniBlueArc" class="ring-arc ring-blue-arc" cx="14" cy="14" r="7.2"></circle>
+              </svg>
+            </div>
+            <span class="header-title">对话占用</span>
+          </div>
+          <button id="collapseBtn" class="close-btn" type="button" title="收起" aria-label="收起">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 3.5l7 7M10.5 3.5l-7 7"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="metrics-line">
+          <span class="metric-item"><span id="statOver" class="metric-val red">0</span> 到线</span>
+          <span class="metric-item"><span id="statApproach" class="metric-val blue">0 MiB</span> 将满</span>
+          <span class="metric-item"><span id="statRenderer" class="metric-val">0 MiB</span> 渲染</span>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <button id="tabActive" class="tab-btn active" type="button">在跑与刚完</button>
+        <button id="tabAll" class="tab-btn" type="button">全部项目 (0)</button>
+      </div>
+
+      <div id="listBody" class="list-body"></div>
+
+      <div class="panel-footer">
+        <span id="footerHint" class="footer-hint-text">点击条目跳转</span>
+        <span id="footerThreshold" class="footer-threshold">阈值 100 MiB</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const api = window.dbRings;
+  if (!api) return;
+
+  const RED_R = 15.5;
+  const BLUE_R = 11.3;
+  const RED_C = 2 * Math.PI * RED_R;
+  const BLUE_C = 2 * Math.PI * BLUE_R;
+  const MINI_RED_C = 2 * Math.PI * 10.5;
+  const MINI_BLUE_C = 2 * Math.PI * 7.2;
+
+  const orbStage = document.getElementById('orbStage');
+  const orbBtn = document.getElementById('orbBtn');
+  const orbRedArc = document.getElementById('orbRedArc');
+  const orbBlueArc = document.getElementById('orbBlueArc');
+  const orbCenter = document.getElementById('orbCenter');
+  const miniRedArc = document.getElementById('miniRedArc');
+  const miniBlueArc = document.getElementById('miniBlueArc');
+  const panelShell = document.getElementById('panelShell');
+  const panel = document.getElementById('panel');
+  const collapseBtn = document.getElementById('collapseBtn');
+  const statOver = document.getElementById('statOver');
+  const statApproach = document.getElementById('statApproach');
+  const statRenderer = document.getElementById('statRenderer');
+  const tabActive = document.getElementById('tabActive');
+  const tabAll = document.getElementById('tabAll');
+  const listBody = document.getElementById('listBody');
+  const footerHint = document.getElementById('footerHint');
+  const footerThreshold = document.getElementById('footerThreshold');
+
+  orbRedArc.style.strokeDasharray = `${RED_C}`;
+  orbBlueArc.style.strokeDasharray = `${BLUE_C}`;
+  miniRedArc.style.strokeDasharray = `${MINI_RED_C}`;
+  miniBlueArc.style.strokeDasharray = `${MINI_BLUE_C}`;
+
+  let state = { expanded: false, viewMode: 'active', dark: false };
+  let snapshot = null;
+  let pointerState = null;
+  let noticeTimer = null;
+  let lastReportedHeight = 0;
+
+  function setArc(el, circ, ratio) {
+    const clamped = Math.max(0, Math.min(1, Number(ratio) || 0));
+    el.style.strokeDashoffset = `${circ * (1 - clamped)}`;
+  }
+
+  function createSvgIcon(kind) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.4');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    if (kind === 'archive') {
+      const top = document.createElementNS(ns, 'rect');
+      top.setAttribute('x', '2');
+      top.setAttribute('y', '2.5');
+      top.setAttribute('width', '12');
+      top.setAttribute('height', '3');
+      top.setAttribute('rx', '0.8');
+      const box = document.createElementNS(ns, 'path');
+      box.setAttribute('d', 'M3.2 5.5v7a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1v-7');
+      const line = document.createElementNS(ns, 'path');
+      line.setAttribute('d', 'M6.4 8.7h3.2');
+      svg.appendChild(top);
+      svg.appendChild(box);
+      svg.appendChild(line);
+    } else if (kind === 'copy') {
+      const back = document.createElementNS(ns, 'rect');
+      back.setAttribute('x', '5.5');
+      back.setAttribute('y', '2.5');
+      back.setAttribute('width', '8');
+      back.setAttribute('height', '9.5');
+      back.setAttribute('rx', '1.2');
+      const front = document.createElementNS(ns, 'path');
+      front.setAttribute('d', 'M10.5 12v1a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h2');
+      svg.appendChild(back);
+      svg.appendChild(front);
+    } else {
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', '8');
+      dot.setAttribute('cy', '8');
+      dot.setAttribute('r', '2.2');
+      dot.setAttribute('fill', 'currentColor');
+      dot.setAttribute('stroke', 'none');
+      svg.appendChild(dot);
+    }
+    return svg;
+  }
+
+  function renderOrb(snap) {
+    const overCount = snap ? (Number(snap.overCount) || 0) : 0;
+    const overRatio = snap ? (Number(snap.overRatio) || 0) : 0;
+    const approachingRatio = snap ? (Number(snap.approachingRatio) || 0) : 0;
+    const approachingPct = snap ? (Number(snap.approachingPct) || 0) : 0;
+
+    setArc(orbRedArc, RED_C, overRatio);
+    setArc(orbBlueArc, BLUE_C, approachingRatio);
+    setArc(miniRedArc, MINI_RED_C, overRatio);
+    setArc(miniBlueArc, MINI_BLUE_C, approachingRatio);
+
+    orbCenter.className = 'orb-center';
+    orbCenter.textContent = '';
+    if (overCount > 0) {
+      orbCenter.classList.add('is-over');
+      orbCenter.textContent = `${overCount}`;
+    } else if (approachingPct >= 10) {
+      orbCenter.classList.add('is-fill');
+      orbCenter.textContent = `${approachingPct}%`;
+    } else {
+      const dot = document.createElement('span');
+      dot.className = 'orb-dot';
+      orbCenter.appendChild(dot);
+    }
+  }
+
+  function formatAge(lastSec) {
+    if (!lastSec) return '';
+    const diff = Math.max(0, Math.floor(Date.now() / 1000) - lastSec);
+    if (diff < 60) return '刚刚';
+    if (diff < 3600) return `${Math.floor(diff / 60)}分前`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}小时前`;
+    return `${Math.floor(diff / 86400)}天前`;
+  }
+
+  function showFooterNotice(text, cls) {
+    footerHint.textContent = text;
+    footerHint.className = cls || 'footer-status';
+    if (noticeTimer) clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      footerHint.textContent = '点击条目跳转';
+      footerHint.className = 'footer-hint-text';
+      noticeTimer = null;
+    }, 2400);
+  }
+
+  function createConvRow(item, includeProjectBadge) {
+    const row = document.createElement('div');
+    row.className = 'conv-row';
+    row.setAttribute('role', 'button');
+    row.setAttribute('tabindex', '0');
+    row.dataset.cid = item.cid;
+
+    const main = document.createElement('div');
+    main.className = 'conv-main';
+
+    const title = document.createElement('div');
+    title.className = 'conv-title';
+    title.textContent = item.title || item.cid.slice(0, 8);
+
+    const sub = document.createElement('div');
+    sub.className = 'conv-sub';
+    const parts = [];
+    if (includeProjectBadge && item.projectName) {
+      parts.push(item.projectName);
+    }
+    parts.push(item.isRunning ? '运行中' : (formatAge(item.lastModifiedSec) || '近期'));
+    if (item.stepCount) {
+      parts.push(`${item.stepCount}步`);
+    }
+    sub.textContent = parts.join(' · ');
+
+    main.appendChild(title);
+    main.appendChild(sub);
+
+    const right = document.createElement('div');
+    right.className = 'conv-right';
+
+    const sizeBox = document.createElement('div');
+    sizeBox.className = 'size-box';
+    const sizeNum = document.createElement('span');
+    sizeNum.className = `size-num ${item.level}`;
+    sizeNum.textContent = `${item.sizeMiB} MiB`;
+    const bar = document.createElement('div');
+    bar.className = 'size-bar';
+    const fill = document.createElement('div');
+    fill.className = `size-bar-fill ${item.level}`;
+    fill.style.width = `${Math.max(4, Math.min(100, Number(item.pct) || 0))}%`;
+    bar.appendChild(fill);
+    sizeBox.appendChild(sizeNum);
+    sizeBox.appendChild(bar);
+
+    const actions = document.createElement('div');
+    actions.className = 'row-actions';
+
+    const archiveBtn = document.createElement('button');
+    archiveBtn.type = 'button';
+    archiveBtn.className = 'icon-btn archive-tag';
+    archiveBtn.title = '归档对话（可恢复）';
+    archiveBtn.setAttribute('aria-label', '归档对话');
+    archiveBtn.appendChild(createSvgIcon('archive'));
+    archiveBtn.addEventListener('click', async (ev) => {
+      ev.stopPropagation();
+      archiveBtn.disabled = true;
+      archiveBtn.textContent = '';
+      archiveBtn.appendChild(createSvgIcon('pending'));
+      try {
+        const res = await api.archiveConversation(item.cid);
+        if (res && res.ok) {
+          showFooterNotice('已归档，双环不再识别', 'footer-status');
+        } else {
+          archiveBtn.disabled = false;
+          archiveBtn.textContent = '';
+          archiveBtn.appendChild(createSvgIcon('archive'));
+          showFooterNotice(`归档失败: ${(res && res.error) || '未知错误'}`, 'footer-error');
+        }
+      } catch (err) {
+        archiveBtn.disabled = false;
+        archiveBtn.textContent = '';
+        archiveBtn.appendChild(createSvgIcon('archive'));
+        showFooterNotice(`归档失败: ${(err && err.message) || '未知错误'}`, 'footer-error');
+      }
+    });
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'icon-btn copy-tag';
+    copyBtn.title = '复制 /skill:handover';
+    copyBtn.setAttribute('aria-label', '复制交接指令');
+    copyBtn.appendChild(createSvgIcon('copy'));
+    copyBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const cmd = '/skill:handover';
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(cmd).catch(() => {});
+      }
+      api.copyCommand(cmd);
+      showFooterNotice(`已复制 ${cmd}`, 'footer-status');
+    });
+
+    actions.appendChild(archiveBtn);
+    actions.appendChild(copyBtn);
+
+    right.appendChild(sizeBox);
+    right.appendChild(actions);
+
+    row.appendChild(main);
+    row.appendChild(right);
+
+    row.addEventListener('click', () => {
+      api.jumpConversation(item.cid);
+    });
+    row.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        api.jumpConversation(item.cid);
+      }
+    });
+
+    return row;
+  }
+
+  function renderPanelContent() {
+    if (!state.expanded) return;
+
+    const snap = snapshot || {};
+    const dangerMiB = Number(snap.dangerMiB) || 100;
+    const overCount = Number(snap.overCount) || 0;
+    const approachingMiB = Number(snap.approachingMiB) || 0;
+    const approachingPct = Number(snap.approachingPct) || 0;
+    const rendererMiB = Number(snap.rendererMiB) || 0;
+    const projectCount = Number(snap.projectCount) || 0;
+
+    statOver.textContent = `${overCount}`;
+    statApproach.textContent = approachingMiB > 0 ? `${approachingMiB} MiB (${approachingPct}%)` : '0 MiB';
+    statRenderer.textContent = `${rendererMiB} MiB`;
+    footerThreshold.textContent = `阈值 ${dangerMiB} MiB`;
+    tabAll.textContent = `全部项目 (${projectCount})`;
+
+    tabActive.classList.toggle('active', state.viewMode !== 'all');
+    tabAll.classList.toggle('active', state.viewMode === 'all');
+
+    listBody.textContent = '';
+
+    if (state.viewMode === 'all') {
+      const projects = Array.isArray(snap.projects) ? snap.projects : [];
+      if (projects.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = '未发现对话数据库记录';
+        listBody.appendChild(empty);
+      } else {
+        for (let i = 0; i < projects.length; i++) {
+          const p = projects[i];
+          const grp = document.createElement('div');
+          grp.className = 'project-group';
+          const head = document.createElement('div');
+          head.className = 'project-head';
+          const pName = document.createElement('span');
+          pName.className = 'project-name';
+          pName.textContent = p.name || '未归类';
+          const pStats = document.createElement('span');
+          pStats.className = 'project-stats';
+          const overLabel = p.overCount > 0 ? ` · ${p.overCount} 到线` : '';
+          pStats.textContent = `${p.items.length} 项 · ${p.totalMiB} MiB${overLabel}`;
+          head.appendChild(pName);
+          head.appendChild(pStats);
+
+          const itemsWrap = document.createElement('div');
+          itemsWrap.className = 'project-items';
+          for (let j = 0; j < p.items.length; j++) {
+            itemsWrap.appendChild(createConvRow(p.items[j], false));
+          }
+          grp.appendChild(head);
+          grp.appendChild(itemsWrap);
+          listBody.appendChild(grp);
+        }
+      }
+    } else {
+      const items = Array.isArray(snap.activeItems) ? snap.activeItems : [];
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = '近 2 小时无活跃对话';
+        listBody.appendChild(empty);
+      } else {
+        for (let i = 0; i < items.length; i++) {
+          listBody.appendChild(createConvRow(items[i], true));
+        }
+      }
+    }
+
+    setTimeout(() => {
+      if (!state.expanded) return;
+      const chromeH = Math.max(0, panelShell.offsetHeight - listBody.clientHeight);
+      const contentH = Math.ceil(chromeH + listBody.scrollHeight + 2);
+      if (contentH !== lastReportedHeight) {
+        lastReportedHeight = contentH;
+        api.reportPanelHeight(contentH);
+      }
+    }, 0);
+  }
+
+  function applyVisibility() {
+    document.body.classList.toggle('dark', Boolean(state.dark));
+    if (state.expanded) {
+      orbStage.classList.add('hidden');
+      panelShell.classList.remove('hidden');
+      panel.classList.remove('hidden');
+      renderPanelContent();
+    } else {
+      lastReportedHeight = 0;
+      panel.classList.add('hidden');
+      panelShell.classList.add('hidden');
+      orbStage.classList.remove('hidden');
+    }
+  }
+
+  orbBtn.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== 0 || state.expanded) return;
+    try {
+      orbBtn.setPointerCapture(ev.pointerId);
+    } catch {
+    }
+    pointerState = {
+      id: ev.pointerId,
+      cx: ev.clientX,
+      cy: ev.clientY,
+      sx: ev.screenX,
+      sy: ev.screenY,
+      moved: false,
+    };
+  });
+
+  function handlePointerMove(ev) {
+    if (!pointerState || pointerState.id !== ev.pointerId) return;
+    const cDist = Math.hypot(ev.clientX - pointerState.cx, ev.clientY - pointerState.cy);
+    const sDist = Math.hypot(ev.screenX - pointerState.sx, ev.screenY - pointerState.sy);
+    if (!pointerState.moved) {
+      if (Math.max(cDist, sDist) < 6) return;
+      pointerState.moved = true;
+      orbBtn.classList.add('dragging');
+      api.dragStart(pointerState.sx, pointerState.sy);
+    }
+    api.dragMove(ev.screenX, ev.screenY);
+  }
+
+  function finishPointer(ev) {
+    if (!pointerState || pointerState.id !== ev.pointerId) return;
+    const moved = pointerState.moved;
+    pointerState = null;
+    orbBtn.classList.remove('dragging');
+    try {
+      orbBtn.releasePointerCapture(ev.pointerId);
+    } catch {
+    }
+    if (moved) {
+      api.dragEnd(ev.screenX, ev.screenY);
+    } else {
+      api.toggleExpand();
+    }
+  }
+
+  window.addEventListener('pointermove', handlePointerMove);
+  window.addEventListener('pointerup', finishPointer);
+  window.addEventListener('pointercancel', finishPointer);
+  window.addEventListener('blur', () => {
+    if (!pointerState) return;
+    const moved = pointerState.moved;
+    pointerState = null;
+    orbBtn.classList.remove('dragging');
+    if (moved) {
+      api.dragEnd(0, 0);
+    }
+  });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && state.expanded) {
+      api.collapse();
+    }
+  });
+
+  collapseBtn.addEventListener('click', () => {
+    api.collapse();
+  });
+
+  tabActive.addEventListener('click', () => {
+    api.setViewMode('active');
+  });
+
+  tabAll.addEventListener('click', () => {
+    api.setViewMode('all');
+  });
+
+  api.onState((nextState) => {
+    if (!nextState || typeof nextState !== 'object') return;
+    state = {
+      expanded: Boolean(nextState.expanded),
+      viewMode: nextState.viewMode === 'all' ? 'all' : 'active',
+      dark: Boolean(nextState.dark),
+    };
+    applyVisibility();
+  });
+
+  api.onSnapshot((nextSnapshot) => {
+    snapshot = nextSnapshot;
+    renderOrb(snapshot);
+    if (state.expanded) {
+      renderPanelContent();
+    }
+  });
+
+  renderOrb(null);
+})();
+</script>
+</body>
+</html>

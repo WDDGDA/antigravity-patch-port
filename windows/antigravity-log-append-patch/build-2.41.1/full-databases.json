@@ -1,0 +1,8 @@
+{
+  "total": 2242,
+  "page_size_histogram": {
+    "4096": 2242
+  },
+  "non_4096": [],
+  "missing_indexes": []
+}

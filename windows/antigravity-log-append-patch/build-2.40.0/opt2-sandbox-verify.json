@@ -1,0 +1,110 @@
+{
+  "test_a_opt2": {
+    "label": "2400",
+    "sha256": "91f6cd80364a23a607d5a07d3a02e90a98be7cd844dbbc9b5b8d338dcfd94a4e",
+    "page_size": 4096,
+    "initial_baseline": {
+      "sent": 2,
+      "wal": {
+        "exists": true,
+        "bytes": 354352,
+        "pg": 4096,
+        "chk_seq": 1,
+        "valid": 86,
+        "uniq_pg": 71
+      }
+    },
+    "checkpoint_1_past_1000": {
+      "sent": 32,
+      "max_valid_seen": 1377,
+      "chk_seqs_seen": [
+        1
+      ],
+      "end_wal": {
+        "exists": true,
+        "bytes": 5673272,
+        "pg": 4096,
+        "chk_seq": 1,
+        "valid": 1377,
+        "uniq_pg": 1062
+      },
+      "checkpointed_after_base": false
+    },
+    "checkpoint_2_past_3800": {
+      "sent": 90,
+      "max_valid_seen": 3787,
+      "chk_seqs_seen": [
+        1,
+        2
+      ],
+      "end_wal": {
+        "exists": true,
+        "bytes": 15746672,
+        "pg": 4096,
+        "chk_seq": 2,
+        "valid": 51,
+        "uniq_pg": 41
+      },
+      "checkpointed_after_base": true
+    },
+    "search_rpc_hits": 1,
+    "search_first_id": "c1123a01-bb59-4339-b228-7062dd775529",
+    "cleanup_exit_code": 1,
+    "integrity_check": "ok",
+    "steps_count": 180
+  },
+  "test_b_orig_check": {
+    "label": "orig_check",
+    "sha256": "9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489",
+    "page_size": 32768,
+    "cleanup_exit_code": 1
+  },
+  "test_b_opt2_fresh": {
+    "label": "2400_fresh",
+    "preseed_fts": false,
+    "sha256": "91f6cd80364a23a607d5a07d3a02e90a98be7cd844dbbc9b5b8d338dcfd94a4e",
+    "search_resp_count": 1,
+    "search_resp_first_id": "b3aa3511-6bd9-42e0-a935-9c07dc43aa63",
+    "log_mentions_conversation_search": false,
+    "cleanup_exit_code": 1,
+    "tables": [
+      "conversation_summaries"
+    ],
+    "has_conversations_fts": false,
+    "summary_rows": [
+      [
+        "b3aa3511-6bd9-42e0-a935-9c07dc43aa63",
+        2
+      ]
+    ]
+  },
+  "test_b_opt2_preseed": {
+    "label": "2400_preseed",
+    "preseed_fts": true,
+    "sha256": "91f6cd80364a23a607d5a07d3a02e90a98be7cd844dbbc9b5b8d338dcfd94a4e",
+    "search_resp_count": 1,
+    "search_resp_first_id": "8accec52-a3d1-4cbb-893f-6092b4045d23",
+    "log_mentions_conversation_search": false,
+    "cleanup_exit_code": 1,
+    "tables": [
+      "conversation_summaries",
+      "conversations_fts",
+      "conversations_fts_config",
+      "conversations_fts_content",
+      "conversations_fts_data",
+      "conversations_fts_docsize",
+      "conversations_fts_idx"
+    ],
+    "has_conversations_fts": true,
+    "summary_rows": [
+      [
+        "8accec52-a3d1-4cbb-893f-6092b4045d23",
+        2
+      ]
+    ],
+    "fts_conversation_ids": [
+      "preseed-id"
+    ]
+  },
+  "leftover_tmp_dirs": []
+}

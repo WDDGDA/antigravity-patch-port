@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --surface: #FFFDF7;
+    --surface-hover: #FFFFFF;
+    --border: rgba(67, 81, 85, 0.15);
+    --border-hover: rgba(67, 81, 85, 0.26);
+    --shadow: 0 1px 2px rgba(67, 81, 85, 0.08), 0 6px 14px -4px rgba(67, 81, 85, 0.14);
+    --ink: #243034;
+    --ink-secondary: #586E75;
+    --ink-muted: #7B8A8E;
+    --badge-bg: rgba(67, 81, 85, 0.08);
+    --badge-fg: #435155;
+    --action-bg: rgba(203, 75, 22, 0.11);
+    --action-fg: #CB4B16;
+    --close-fg: #87969A;
+    --close-hover-bg: rgba(67, 81, 85, 0.09);
+    --close-hover-fg: #243034;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #1B1D22;
+      --surface-hover: #22252C;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hover: rgba(255, 255, 255, 0.20);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.30), 0 6px 14px -4px rgba(0, 0, 0, 0.44);
+      --ink: #F2F4F8;
+      --ink-secondary: #A6B0BF;
+      --ink-muted: #7C8594;
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      --badge-fg: #D8DEE9;
+      --action-bg: rgba(245, 158, 11, 0.16);
+      --action-fg: #F59E0B;
+      --close-fg: #8B94A3;
+      --close-hover-bg: rgba(255, 255, 255, 0.10);
+      --close-hover-fg: #FFFFFF;
+    }
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 100%;
+    background: transparent;
+    overflow: hidden;
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 18px 22px 18px;
+    width: 100%;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 34px 12px 13px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    cursor: default;
+    overflow: hidden;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .card:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+  .badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    margin-top: 1px;
+  }
+  .card[data-kind="action"] .badge {
+    background: var(--action-bg);
+    color: var(--action-fg);
+  }
+  .content {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .status-sep {
+    opacity: 0.6;
+  }
+  .status-tag {
+    color: var(--ink-muted);
+  }
+  .card[data-kind="action"] .status-tag {
+    color: var(--action-fg);
+    font-weight: 600;
+  }
+  .title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+  .body {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    margin-top: 1px;
+  }
+  .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--close-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .close-btn:hover {
+    background: var(--close-hover-bg);
+    color: var(--close-hover-fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .close-btn {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="stack"></div>
+<script>
+(() => {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const LOGO_PATH = 'M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z';
+  const stack = document.getElementById('stack');
+  const api = window.toastOverlay;
+  if (!api) {
+    return;
+  }
+  stack.addEventListener('mouseenter', () => {
+    api.setHover(true);
+  });
+  stack.addEventListener('mouseleave', () => {
+    api.setHover(false);
+  });
+
+  function createBrandMark() {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.setAttribute('viewBox', '0 0 180 180');
+    svg.setAttribute('fill', 'none');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', LOGO_PATH);
+    path.setAttribute('fill', 'currentColor');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function createCloseIcon() {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('width', '11');
+    svg.setAttribute('height', '11');
+    svg.setAttribute('viewBox', '0 0 12 12');
+    svg.setAttribute('fill', 'none');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M3 3L9 9M9 3L3 9');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.5');
+    path.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function formatCard(card) {
+    const rawTitle = typeof card.title === 'string' ? card.title.trim() : '';
+    const rawBody = typeof card.body === 'string' ? card.body.trim() : '';
+    const kind = card.kind || 'done';
+    if (kind === 'done' && /^Agent finished:\s*/i.test(rawBody)) {
+      const stripped = rawBody.replace(/^Agent finished:\s*/i, '').trim();
+      return {
+        eyebrow: rawTitle || 'Antigravity',
+        statusTag: 'Finished',
+        headline: stripped || 'Agent finished',
+        detail: '',
+      };
+    }
+    if (kind === 'action') {
+      return {
+        eyebrow: 'Antigravity',
+        statusTag: 'Action needed',
+        headline: (rawTitle || 'Action required').replace(/:$/, ''),
+        detail: rawBody,
+      };
+    }
+    if (rawBody) {
+      return {
+        eyebrow: rawTitle || 'Antigravity',
+        statusTag: '',
+        headline: rawBody,
+        detail: '',
+      };
+    }
+    return {
+      eyebrow: 'Antigravity',
+      statusTag: '',
+      headline: rawTitle || 'Antigravity',
+      detail: '',
+    };
+  }
+
+  function render(cards) {
+    while (stack.firstChild) {
+      stack.removeChild(stack.firstChild);
+    }
+    for (const card of cards) {
+      const copy = formatCard(card);
+      const cardEl = document.createElement('div');
+      cardEl.className = 'card';
+      cardEl.setAttribute('data-id', card.id);
+      cardEl.setAttribute('data-kind', card.kind || 'done');
+      cardEl.addEventListener('click', () => {
+        api.dismissCard(card.id);
+      });
+
+      const badgeEl = document.createElement('div');
+      badgeEl.className = 'badge';
+      badgeEl.appendChild(createBrandMark());
+
+      const contentEl = document.createElement('div');
+      contentEl.className = 'content';
+
+      const eyebrowEl = document.createElement('div');
+      eyebrowEl.className = 'eyebrow';
+
+      const appSpan = document.createElement('span');
+      appSpan.textContent = copy.eyebrow;
+      eyebrowEl.appendChild(appSpan);
+
+      if (copy.statusTag) {
+        const sepSpan = document.createElement('span');
+        sepSpan.className = 'status-sep';
+        sepSpan.textContent = '·';
+        const tagSpan = document.createElement('span');
+        tagSpan.className = 'status-tag';
+        tagSpan.textContent = copy.statusTag;
+        eyebrowEl.appendChild(sepSpan);
+        eyebrowEl.appendChild(tagSpan);
+      }
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'title';
+      titleEl.textContent = copy.headline;
+
+      contentEl.appendChild(eyebrowEl);
+      contentEl.appendChild(titleEl);
+
+      if (copy.detail) {
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'body';
+        bodyEl.textContent = copy.detail;
+        contentEl.appendChild(bodyEl);
+      }
+
+      const closeEl = document.createElement('button');
+      closeEl.type = 'button';
+      closeEl.className = 'close-btn';
+      closeEl.setAttribute('aria-label', 'Dismiss');
+      closeEl.appendChild(createCloseIcon());
+      closeEl.addEventListener('click', (event) => {
+        event.stopPropagation();
+        api.dismissCard(card.id);
+      });
+
+      cardEl.appendChild(badgeEl);
+      cardEl.appendChild(contentEl);
+      cardEl.appendChild(closeEl);
+      stack.appendChild(cardEl);
+    }
+    const rect = stack.getBoundingClientRect();
+    const totalHeight = cards.length > 0 ? Math.ceil(rect.height) : 40;
+    api.reportHeight(totalHeight);
+  }
+
+  api.onUpdate(render);
+})();
+</script>
+</body>
+</html>

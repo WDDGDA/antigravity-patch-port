@@ -1,0 +1,225 @@
+{
+  "candidate_sha256": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12",
+  "previous_sha256": "91f6cd80364a23a607d5a07d3a02e90a98be7cd844dbbc9b5b8d338dcfd94a4e",
+  "round_trip_passed": true,
+  "phases": [
+    {
+      "action": "RT_2400_CREATE_ALPHA",
+      "version": "2.40.0",
+      "ls_readback_before_write": null,
+      "storage": {
+        "rows": {
+          "ada32694-f415-413d-b6d0-2dd5e52b0ad7": 2,
+          "summary:round-trip-2411": 1
+        },
+        "integrity_check": "ok",
+        "schema": [
+          [
+            "index",
+            "idx_conversation_summaries_last_modified_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_modified_time` ON `conversation_summaries`(`last_modified_time`)"
+          ],
+          [
+            "index",
+            "idx_conversation_summaries_last_user_input_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_user_input_time` ON `conversation_summaries`(`last_user_input_time`)"
+          ],
+          [
+            "table",
+            "conversation_summaries",
+            "conversation_summaries",
+            "CREATE TABLE `conversation_summaries` (`conversation_id` text,`title` text NOT NULL DEFAULT \"\",`preview` text NOT NULL DEFAULT \"\",`step_count` integer NOT NULL DEFAULT 0,`last_modified_time` datetime NOT NULL,`workspace_uris` text NOT NULL,`status` text NOT NULL DEFAULT \"\",`source` text NOT NULL DEFAULT \"\",`project_id` text NOT NULL DEFAULT \"\",`agent_name` text NOT NULL DEFAULT \"\",`parent_conversation_id` text NOT NULL DEFAULT \"\",`nesting_depth` integer NOT NULL DEFAULT 0,`battle_id` text NOT NULL DEFAULT \"\",`winning_conversation_id` text NOT NULL DEFAULT \"\",`not_fully_idle` numeric NOT NULL DEFAULT false,`killed` numeric NOT NULL DEFAULT false,`last_user_input_time` datetime NOT NULL,`last_user_input_step_index` integer NOT NULL DEFAULT -1,`app_data_dir` text NOT NULL DEFAULT \"\",`raw_summary` blob,`group_id` text NOT NULL DEFAULT \"\",PRIMARY KEY (`conversation_id`))"
+          ]
+        ],
+        "user_version": 3,
+        "sessions": [
+          {
+            "path": "ada32694-f415-413d-b6d0-2dd5e52b0ad7.db",
+            "page_size": 4096,
+            "integrity_check": "ok",
+            "indexes": [
+              "sqlite_autoindex_trajectory_meta_1",
+              "idx_steps_status",
+              "idx_steps_step_type",
+              "sqlite_autoindex_trajectory_metadata_blob_1"
+            ]
+          }
+        ],
+        "summary_db_bytes": 20480,
+        "pb_bytes": 555
+      }
+    },
+    {
+      "action": "RT_2411_WRITE_BRAVO",
+      "version": "2.41.1",
+      "ls_readback_before_write": {
+        "rpc": "GetCascadeTrajectory",
+        "cascade_id": "ada32694-f415-413d-b6d0-2dd5e52b0ad7",
+        "before_write": true,
+        "matched_count": 2,
+        "observed_title": "RT_2400_CREATE_ALPHA",
+        "elapsed_seconds": 0.07800000000861473
+      },
+      "storage": {
+        "rows": {
+          "ada32694-f415-413d-b6d0-2dd5e52b0ad7": 4,
+          "summary:round-trip-2411": 2
+        },
+        "integrity_check": "ok",
+        "schema": [
+          [
+            "index",
+            "idx_conversation_summaries_last_modified_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_modified_time` ON `conversation_summaries`(`last_modified_time`)"
+          ],
+          [
+            "index",
+            "idx_conversation_summaries_last_user_input_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_user_input_time` ON `conversation_summaries`(`last_user_input_time`)"
+          ],
+          [
+            "table",
+            "conversation_summaries",
+            "conversation_summaries",
+            "CREATE TABLE `conversation_summaries` (`conversation_id` text,`title` text NOT NULL DEFAULT \"\",`preview` text NOT NULL DEFAULT \"\",`step_count` integer NOT NULL DEFAULT 0,`last_modified_time` datetime NOT NULL,`workspace_uris` text NOT NULL,`status` text NOT NULL DEFAULT \"\",`source` text NOT NULL DEFAULT \"\",`project_id` text NOT NULL DEFAULT \"\",`agent_name` text NOT NULL DEFAULT \"\",`parent_conversation_id` text NOT NULL DEFAULT \"\",`nesting_depth` integer NOT NULL DEFAULT 0,`battle_id` text NOT NULL DEFAULT \"\",`winning_conversation_id` text NOT NULL DEFAULT \"\",`not_fully_idle` numeric NOT NULL DEFAULT false,`killed` numeric NOT NULL DEFAULT false,`last_user_input_time` datetime NOT NULL,`last_user_input_step_index` integer NOT NULL DEFAULT -1,`app_data_dir` text NOT NULL DEFAULT \"\",`raw_summary` blob,`group_id` text NOT NULL DEFAULT \"\",PRIMARY KEY (`conversation_id`))"
+          ]
+        ],
+        "user_version": 3,
+        "sessions": [
+          {
+            "path": "ada32694-f415-413d-b6d0-2dd5e52b0ad7.db",
+            "page_size": 4096,
+            "integrity_check": "ok",
+            "indexes": [
+              "sqlite_autoindex_trajectory_meta_1",
+              "idx_steps_status",
+              "idx_steps_step_type",
+              "sqlite_autoindex_trajectory_metadata_blob_1"
+            ]
+          }
+        ],
+        "summary_db_bytes": 20480,
+        "pb_bytes": 556
+      }
+    },
+    {
+      "action": "RT_2400_WRITE_CHARLIE",
+      "version": "2.40.0",
+      "ls_readback_before_write": {
+        "rpc": "GetCascadeTrajectory",
+        "cascade_id": "ada32694-f415-413d-b6d0-2dd5e52b0ad7",
+        "before_write": true,
+        "matched_count": 2,
+        "observed_title": "RT_2411_WRITE_BRAVO",
+        "elapsed_seconds": 0.0629999999946449
+      },
+      "storage": {
+        "rows": {
+          "ada32694-f415-413d-b6d0-2dd5e52b0ad7": 6,
+          "summary:round-trip-2411": 3
+        },
+        "integrity_check": "ok",
+        "schema": [
+          [
+            "index",
+            "idx_conversation_summaries_last_modified_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_modified_time` ON `conversation_summaries`(`last_modified_time`)"
+          ],
+          [
+            "index",
+            "idx_conversation_summaries_last_user_input_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_user_input_time` ON `conversation_summaries`(`last_user_input_time`)"
+          ],
+          [
+            "table",
+            "conversation_summaries",
+            "conversation_summaries",
+            "CREATE TABLE `conversation_summaries` (`conversation_id` text,`title` text NOT NULL DEFAULT \"\",`preview` text NOT NULL DEFAULT \"\",`step_count` integer NOT NULL DEFAULT 0,`last_modified_time` datetime NOT NULL,`workspace_uris` text NOT NULL,`status` text NOT NULL DEFAULT \"\",`source` text NOT NULL DEFAULT \"\",`project_id` text NOT NULL DEFAULT \"\",`agent_name` text NOT NULL DEFAULT \"\",`parent_conversation_id` text NOT NULL DEFAULT \"\",`nesting_depth` integer NOT NULL DEFAULT 0,`battle_id` text NOT NULL DEFAULT \"\",`winning_conversation_id` text NOT NULL DEFAULT \"\",`not_fully_idle` numeric NOT NULL DEFAULT false,`killed` numeric NOT NULL DEFAULT false,`last_user_input_time` datetime NOT NULL,`last_user_input_step_index` integer NOT NULL DEFAULT -1,`app_data_dir` text NOT NULL DEFAULT \"\",`raw_summary` blob,`group_id` text NOT NULL DEFAULT \"\",PRIMARY KEY (`conversation_id`))"
+          ]
+        ],
+        "user_version": 3,
+        "sessions": [
+          {
+            "path": "ada32694-f415-413d-b6d0-2dd5e52b0ad7.db",
+            "page_size": 4096,
+            "integrity_check": "ok",
+            "indexes": [
+              "sqlite_autoindex_trajectory_meta_1",
+              "idx_steps_status",
+              "idx_steps_step_type",
+              "sqlite_autoindex_trajectory_metadata_blob_1"
+            ]
+          }
+        ],
+        "summary_db_bytes": 20480,
+        "pb_bytes": 558
+      }
+    },
+    {
+      "action": "RT_2411_FINAL_DELTA",
+      "version": "2.41.1",
+      "ls_readback_before_write": {
+        "rpc": "GetCascadeTrajectory",
+        "cascade_id": "ada32694-f415-413d-b6d0-2dd5e52b0ad7",
+        "before_write": true,
+        "matched_count": 2,
+        "observed_title": "RT_2400_WRITE_CHARLIE",
+        "elapsed_seconds": 0.07800000000861473
+      },
+      "storage": {
+        "rows": {
+          "ada32694-f415-413d-b6d0-2dd5e52b0ad7": 8,
+          "summary:round-trip-2411": 3
+        },
+        "integrity_check": "ok",
+        "schema": [
+          [
+            "index",
+            "idx_conversation_summaries_last_modified_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_modified_time` ON `conversation_summaries`(`last_modified_time`)"
+          ],
+          [
+            "index",
+            "idx_conversation_summaries_last_user_input_time",
+            "conversation_summaries",
+            "CREATE INDEX `idx_conversation_summaries_last_user_input_time` ON `conversation_summaries`(`last_user_input_time`)"
+          ],
+          [
+            "table",
+            "conversation_summaries",
+            "conversation_summaries",
+            "CREATE TABLE `conversation_summaries` (`conversation_id` text,`title` text NOT NULL DEFAULT \"\",`preview` text NOT NULL DEFAULT \"\",`step_count` integer NOT NULL DEFAULT 0,`last_modified_time` datetime NOT NULL,`workspace_uris` text NOT NULL,`status` text NOT NULL DEFAULT \"\",`source` text NOT NULL DEFAULT \"\",`project_id` text NOT NULL DEFAULT \"\",`agent_name` text NOT NULL DEFAULT \"\",`parent_conversation_id` text NOT NULL DEFAULT \"\",`nesting_depth` integer NOT NULL DEFAULT 0,`battle_id` text NOT NULL DEFAULT \"\",`winning_conversation_id` text NOT NULL DEFAULT \"\",`not_fully_idle` numeric NOT NULL DEFAULT false,`killed` numeric NOT NULL DEFAULT false,`last_user_input_time` datetime NOT NULL,`last_user_input_step_index` integer NOT NULL DEFAULT -1,`app_data_dir` text NOT NULL DEFAULT \"\",`raw_summary` blob,`group_id` text NOT NULL DEFAULT \"\",PRIMARY KEY (`conversation_id`))"
+          ]
+        ],
+        "user_version": 3,
+        "sessions": [
+          {
+            "path": "ada32694-f415-413d-b6d0-2dd5e52b0ad7.db",
+            "page_size": 4096,
+            "integrity_check": "ok",
+            "indexes": [
+              "sqlite_autoindex_trajectory_meta_1",
+              "idx_steps_status",
+              "idx_steps_step_type",
+              "sqlite_autoindex_trajectory_metadata_blob_1"
+            ]
+          }
+        ],
+        "summary_db_bytes": 20480,
+        "pb_bytes": 556
+      }
+    }
+  ],
+  "production_data_modified": false,
+  "proof_scope": "real StartCascade trajectory steps via LS SendUserCascadeMessage and GetCascadeTrajectory read-before-next-write, plus graceful-shutdown persisted summary DB, trajectory DB, protobuf summary store, schema, indexes, page size and integrity checks across 2.40.0 L15 -> 2.41.1 L15 -> 2.40.0 L15 -> 2.41.1 L15",
+  "case_directory_removed": true,
+  "cleanup_errors": [],
+  "elapsed_seconds": 2.797000000020489
+}

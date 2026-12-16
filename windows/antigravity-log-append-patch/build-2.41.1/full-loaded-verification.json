@@ -1,0 +1,14 @@
+{
+  "disk_patch": {
+    "state": "candidate",
+    "sha256": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12"
+  },
+  "loaded_patch": [
+    {
+      "pid": 29188,
+      "state": "candidate",
+      "module_base": "0x7ff6347a0000",
+      "spans": 45
+    }
+  ]
+}

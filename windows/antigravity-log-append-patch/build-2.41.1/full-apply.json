@@ -1,0 +1,285 @@
+{
+  "Recipe": "full-fifteen-layers-2.41.1-l15-ttl600s-1800s-gomemlimit1536m-l13a-scheme-a-l14a-streamlined-native-l2-l14c-l4b+native-vsync+reduced-motion+disk-cache-64m+toast-overlay+sentinel",
+  "Version": "2.41.1",
+  "LayerCount": 15,
+  "AntigravityExeVersion": "2.41.1.0",
+  "CandidateSha": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12",
+  "OriginalSha": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
+  "OriginalBackup": "C:\\AntigravityData\\Programs\\antigravity\\resources\\bin\\language_server.exe.original.bak",
+  "ProjectOriginalBackup": "C:\\antigravity-patch-port\\antigravity-log-append-patch\\build-2.41.1\\language_server.original.exe",
+  "NvidiaDrsStatus": {
+    "app_name": "antigravity.exe",
+    "app_bound": false,
+    "profile_found": false,
+    "profile_name": null,
+    "max_fps": null,
+    "idle_fps": null
+  },
+  "ToastOverlayAsarStatus": {
+    "verified": true,
+    "total_files": 1194,
+    "packed_checked": 816,
+    "unpacked_count": 378,
+    "patched_sha256": "789e2f81aa0a32a196ef5659aed081007bbaeb71ceab74dedf5487b11da269fc"
+  },
+  "ToastOverlayFilesByteVerified": 16,
+  "PatchLockStatus": {
+    "total": 35,
+    "locked": 35,
+    "missing": 0,
+    "allLocked": true
+  },
+  "WindowsToastNotificationsEnabled": 0,
+  "ReducedMotionAndHubEnvStatus": {
+    "antigravity_pids": 10,
+    "flagged_pids": [
+      14608
+    ],
+    "flagged_roles": [
+      "browser"
+    ],
+    "disk_cache_flagged_pids": [
+      14608
+    ],
+    "active": true,
+    "browser_gomemlimit": {
+      "616": "1536MiB",
+      "14608": "1536MiB"
+    }
+  },
+  "KeeperRollback": "C:\\Users\\<USER>\\AppData\\Local\\CodexGuard\\antigravity-patch-keeper.ps1.bak-pre-2.41.1",
+  "SentinelRollback": "C:\\Users\\<USER>\\AppData\\Local\\CodexGuard\\antigravity-patch-sentinel.ps1.bak-pre-2.41.1",
+  "LauncherSha256": "9736afa152c88d68e6d476dcbe6443b31da305952941ba2140d3b4bf53bda55f",
+  "KeeperSha256": "53a6de567320efa208ea8d48e6b4410c6f47edb81cfd03b171fc4c42c6691692",
+  "SentinelSha256": "b93dd20e49014393b741957ccef085d32b1a1c28563bbe47eaf1441641b9afe9",
+  "ProjectHookPresent": false,
+  "AppliedLocal": "2026-12-16T19:47:29+08:00",
+  "ApplyMethod": "Official 2.41.1.0 Hub install + 15-layer L15 candidate (45 spans / 8135 B; L2 task-log append retired natively alongside 2.40.0 native L14C & L4b/ScheduleSync; L13A Scheme A current-turn disk prune + native prev-turn RAM prune/heal; streamlined L14A+L12 on flushBatchWithFinal + in-place 2s ticker + L15 600s/1800s TTL + GOMEMLIMIT=1536MiB); Keeper & Sentinel isolated/backed up (.bak-pre-2.41.1), toast overlay installed & verified before Keeper double-run, Sentinel zero-issue verified, relaunched via antigravity-env-launch.vbs (Priority 4, Normal, --disk-cache-size=67108864), verified 45/45 loaded spans + GOMEMLIMIT=1536MiB + GetAuthStatus/HasAuthToken + immutable=1 all-4096 DBs",
+  "CandidateRanges": 45,
+  "ChangedBytes": 8135,
+  "StaticAcceptance": "passed",
+  "StaticGeneratorImported": false,
+  "SandboxAcceptance": "passed",
+  "DataCompatibilityAcceptance": "passed",
+  "NativeAcceptance": "passed",
+  "GcStressAcceptance": "passed",
+  "GcRecords": 1257,
+  "KeeperAcceptance": "producer-checked",
+  "LoadedAcceptance": "producer-checked",
+  "LauncherGoMemLimitAcceptance": "producer-checked",
+  "LanguageServerPid": 29188,
+  "LoadedSpans": "45/45 candidate",
+  "AuthStatus": {
+    "pid": 29188,
+    "path": "C:\\AntigravityData\\Programs\\antigravity\\resources\\bin\\language_server.exe",
+    "creation_time": 1797421619.2769551,
+    "local_endpoint_authenticated": true,
+    "has_valid_auth": true,
+    "has_token": true,
+    "failure_flags": {
+      "generalError": false,
+      "headlessAuthRequired": false,
+      "ineligible": false,
+      "licenseRequired": false,
+      "projectRequired": false,
+      "tosViolation": false,
+      "verificationRequired": false
+    },
+    "credentials_output": false,
+    "temp_env": "D:\\AntigravityData\\Temp\\language-server",
+    "tmp_env": "D:\\AntigravityData\\Temp\\language-server",
+    "gomemlimit_env": "1536MiB",
+    "priority_class": 32
+  },
+  "ExistingConversationDatabases": 2242,
+  "ExistingConversationDatabasesAt4096": 2242,
+  "Non4096Databases": [],
+  "StartupLogs": [
+    {
+      "path": "C:\\AntigravityData\\Profile\\AppData\\Roaming\\Antigravity\\logs\\main.log",
+      "start_offset": 59750,
+      "end_size": 81208,
+      "matches": {
+        "panic": 0,
+        "fatal": 0,
+        "not_logged_in": 0,
+        "file_token_storage": 0,
+        "auth_succeeded": 0,
+        "token_storage_error": 0,
+        "task_fs_error": 0
+      }
+    },
+    {
+      "path": "C:\\AntigravityData\\Profile\\AppData\\Roaming\\Antigravity\\logs\\language_server.log",
+      "start_offset": 0,
+      "end_size": 9550,
+      "matches": {
+        "panic": 0,
+        "fatal": 0,
+        "not_logged_in": 0,
+        "file_token_storage": 1,
+        "auth_succeeded": 1,
+        "token_storage_error": 0,
+        "task_fs_error": 0
+      }
+    }
+  ],
+  "PreSwapIndependentAudit": {
+    "version": "2.41.1",
+    "layer_count": 15,
+    "auditor_conversation_id": "35908c84-a3b6-44fe-9e0e-e2d95136e75d",
+    "auditor_model": "pro",
+    "audit_mode": "read_only_blind_pre_swap",
+    "audit_timestamp_utc": "2026-12-15T14:29:31Z",
+    "verdict": "GO",
+    "source_sha256": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
+    "candidate_sha256": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12",
+    "app_asar_official_sha256": "e9b27e4583b0809d7a9b209b09553bb65b31beb0e8b9ebc1857ca0a85fe1f123",
+    "app_asar_candidate_sha256": "789e2f81aa0a32a196ef5659aed081007bbaeb71ceab74dedf5487b11da269fc",
+    "installer_sha256": "18a2027706dbf7f556fbfaea71ad50f1cc8cb9508d4b10d3b2ae698a9f8f053e",
+    "rollback_target_version": "2.40.0",
+    "rollback_installer_sha256": "303a0ba884ff7d4ca9b286f792e52b1a0a31cbf2da6389f5d50301f6ef24cd40",
+    "l13a_scheme": "scheme_a_current_disk_prune_plus_native_prev_ram_and_heal",
+    "independent_checks": {
+      "binary_diff_ranges": 45,
+      "binary_diff_outside_ranges": 0,
+      "reloc_entries_checked": 1143098,
+      "reloc_collisions": 0,
+      "ftab_entries_checked": 258488,
+      "pctab_oob_or_decode_errors": 0,
+      "pctab_aliasing_collisions": 0,
+      "dbtrajectory_funcs_scanned_for_pad_0x04": 287,
+      "dbtrajectory_pad_0x04_safe": true,
+      "l13a_scheme_a_abi_and_stackmap_verified": true,
+      "l15_creation_options_wiring_and_flags_he_verified": true,
+      "flush_batch_calls_and_5_pc_tables_verified": 65,
+      "cross_file_sha256_checks": 20,
+      "authenticode_google_llc_verified": [
+        "Antigravity-x64.2.41.1.exe",
+        "Antigravity-x64.2.40.0.exe"
+      ],
+      "asar_verify_passed": true,
+      "ps51_bom_crlf_parse_zero_errors": true
+    },
+    "findings_summary": {
+      "blockers": 0,
+      "majors": 0,
+      "minors": 3,
+      "observations": 2
+    },
+    "minors": [
+      "rollback-2.41.1.ps1 does not include NSIS post-install Au_*.exe drain or explicit relock reminder after -Execute",
+      "verify-2.41.1-l15.py funcs dict collapses 105 duplicate-named pclntab entries (258383 vs 258488 ftab entries); independent scan over all 258488 entries confirmed 0 aliasing",
+      "swap-2.41.1.ps1 unregisters swap task after post-swap-verify.py; if post-swap-verify fails post-commit, swap task remains for manual cleanup"
+    ],
+    "residual_unverified_offline": [
+      "live post-swap language_server.exe auth (GetAuthStatus/HasAuthToken) and Hub env",
+      "live 45/45 ReadProcessMemory loaded spans and 2.41.1 app.asar/toast-overlay startup",
+      "live Keeper double-run zero-write, Sentinel issues=0, and UAC patch-lock 32/32 relock",
+      "L14E codeassistclient.printDebugInfoFields live upstream response",
+      "L15 600s/1800s live idle cache eviction over >600s/1800s window",
+      "live L11 runtime SetStep throttle, live L13A current-turn SQLite prune, and physical SSD write delta"
+    ]
+  },
+  "PostSwapLiveAudit": {
+    "version": "2.41.1",
+    "layer_count": 15,
+    "auditor_conversation_id": "ad3ef4af-b004-4218-98a0-a959bae8fb73",
+    "auditor_model": "pro",
+    "audit_mode": "read_only_post_swap_live",
+    "audit_timestamp_utc": "2026-12-15T14:59:54Z",
+    "verdict": "GO",
+    "antigravity_exe_version": "2.41.1.0",
+    "antigravity_exe_sha256": "5a0abfa550c7d39c2bab3bee5442dc98cddcff74051d1a4482dc2bd644296cb4",
+    "language_server_sha256": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12",
+    "language_server_original_bak_sha256": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
+    "app_asar_sha256": "789e2f81aa0a32a196ef5659aed081007bbaeb71ceab74dedf5487b11da269fc",
+    "app_asar_original_bak_sha256": "e9b27e4583b0809d7a9b209b09553bb65b31beb0e8b9ebc1857ca0a85fe1f123",
+    "live_verification": {
+      "ls_pid": 37692,
+      "ls_module_base": "0x7ff6347a0000",
+      "loaded_spans_matched": "45/45",
+      "ls_priority_class": 32,
+      "ls_gomemlimit": "1536MiB",
+      "hub_browser_pid": 7360,
+      "db_rings_window_mounted": true,
+      "auth_has_valid_auth": true,
+      "auth_has_token": true,
+      "auth_failure_flags_all_false": true,
+      "databases_checked_immutable": 2041,
+      "databases_4096": 2041,
+      "databases_non_4096": 0,
+      "databases_missing_indexes": 0,
+      "toast_overlay_files_byte_verified": 13,
+      "asar_verify_passed": true,
+      "patch_lock_total": 32,
+      "patch_lock_locked": 32,
+      "patch_lock_all_locked": true,
+      "keeper_zero_write_verified": true,
+      "sentinel_issues": 0,
+      "sentinel_zero_write_verified": true,
+      "nvidia_drs_native_vsync": true,
+      "windows_toast_disabled": true,
+      "pending_dir_empty": true,
+      "displaced_ls_count": 0,
+      "one_shot_tasks_unregistered": true,
+      "rollback_2400_anchors_intact": true
+    },
+    "findings_summary": {
+      "blockers": 0,
+      "majors": 0,
+      "minors": 1,
+      "observations": 3
+    },
+    "residual_unverified": [
+      "L15 live idle cache eviction (600s/1800s) over uninterrupted >600s/>1800s idle window",
+      "multi-day physical SSD write delta vs 2.40.0/2.39.0 baseline",
+      "L14E codeassistclient.printDebugInfoFields live upstream hit",
+      "live runtime L11 SetStep stream throttle and L13A Scheme A current-turn SQLite prune telemetry under sustained streaming"
+    ]
+  },
+  "L15LiveEvictionObservation": "unverified",
+  "PhysicalWriteReduction": "unverified",
+  "Acceptance": "producer-checked",
+  "GracefulShutdownHookStatus": {
+    "module": "resources/toast-overlay/ls-graceful-shutdown.js",
+    "ls_pid": 29188,
+    "ls_exit_on_stdin_close_verified": true,
+    "toast_overlay_files_verified": 16,
+    "patch_lock": {
+      "total": 35,
+      "locked": 35,
+      "missing": 0,
+      "allLocked": true
+    },
+    "acceptance": "producer-checked"
+  },
+  "OverlayShellEnhancements": {
+    "modules": [
+      "resources/toast-overlay/storage-dedup.js",
+      "resources/toast-overlay/ls-log-filter.js"
+    ],
+    "launcher_flags": [
+      "--force-prefers-reduced-motion",
+      "--disk-cache-size=67108864",
+      "--disable-renderer-accessibility",
+      "--disable-features=Btm,DIPS"
+    ],
+    "launcher_env": {
+      "GOMEMLIMIT": "1536MiB",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "live_observations": {
+      "ag_pid": 14608,
+      "ls_pid": 29188,
+      "uiautomationcore_loaded": false,
+      "app_storage_identical_hash_rewrites_45s": 0,
+      "ls_log_1h45m_bytes": 21010,
+      "ls_log_1h45m_lines": 211,
+      "ls_log_deprecated_tool_lines": 0,
+      "dips_fresh_profile_sandbox_files": 0,
+      "dips_existing_profile_note": "Existing pre-populated DIPS file still wrote 442.6 KiB over 1.75h (~5 MiB/day); fresh sandbox profiles create 0 DIPS files."
+    },
+    "acceptance": "producer-checked"
+  }
+}

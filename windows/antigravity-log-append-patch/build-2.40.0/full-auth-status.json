@@ -1,0 +1,22 @@
+{
+  "pid": 23688,
+  "path": "C:\\AntigravityData\\Programs\\antigravity\\resources\\bin\\language_server.exe",
+  "creation_time": 1797083702.1225705,
+  "local_endpoint_authenticated": true,
+  "has_valid_auth": true,
+  "has_token": true,
+  "failure_flags": {
+    "generalError": false,
+    "headlessAuthRequired": false,
+    "ineligible": false,
+    "licenseRequired": false,
+    "projectRequired": false,
+    "tosViolation": false,
+    "verificationRequired": false
+  },
+  "credentials_output": false,
+  "temp_env": "D:\\AntigravityData\\Temp\\language-server",
+  "tmp_env": "D:\\AntigravityData\\Temp\\language-server",
+  "gomemlimit_env": "1536MiB",
+  "priority_class": 32
+}

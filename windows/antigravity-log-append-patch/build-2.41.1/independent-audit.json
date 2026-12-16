@@ -1,0 +1,57 @@
+{
+  "version": "2.41.1",
+  "layer_count": 15,
+  "auditor_conversation_id": "35908c84-a3b6-44fe-9e0e-e2d95136e75d",
+  "auditor_model": "pro",
+  "audit_mode": "read_only_blind_pre_swap",
+  "audit_timestamp_utc": "2026-12-15T14:29:31Z",
+  "verdict": "GO",
+  "source_sha256": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
+  "candidate_sha256": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12",
+  "app_asar_official_sha256": "e9b27e4583b0809d7a9b209b09553bb65b31beb0e8b9ebc1857ca0a85fe1f123",
+  "app_asar_candidate_sha256": "789e2f81aa0a32a196ef5659aed081007bbaeb71ceab74dedf5487b11da269fc",
+  "installer_sha256": "18a2027706dbf7f556fbfaea71ad50f1cc8cb9508d4b10d3b2ae698a9f8f053e",
+  "rollback_target_version": "2.40.0",
+  "rollback_installer_sha256": "303a0ba884ff7d4ca9b286f792e52b1a0a31cbf2da6389f5d50301f6ef24cd40",
+  "l13a_scheme": "scheme_a_current_disk_prune_plus_native_prev_ram_and_heal",
+  "independent_checks": {
+    "binary_diff_ranges": 45,
+    "binary_diff_outside_ranges": 0,
+    "reloc_entries_checked": 1143098,
+    "reloc_collisions": 0,
+    "ftab_entries_checked": 258488,
+    "pctab_oob_or_decode_errors": 0,
+    "pctab_aliasing_collisions": 0,
+    "dbtrajectory_funcs_scanned_for_pad_0x04": 287,
+    "dbtrajectory_pad_0x04_safe": true,
+    "l13a_scheme_a_abi_and_stackmap_verified": true,
+    "l15_creation_options_wiring_and_flags_he_verified": true,
+    "flush_batch_calls_and_5_pc_tables_verified": 65,
+    "cross_file_sha256_checks": 20,
+    "authenticode_google_llc_verified": [
+      "Antigravity-x64.2.41.1.exe",
+      "Antigravity-x64.2.40.0.exe"
+    ],
+    "asar_verify_passed": true,
+    "ps51_bom_crlf_parse_zero_errors": true
+  },
+  "findings_summary": {
+    "blockers": 0,
+    "majors": 0,
+    "minors": 3,
+    "observations": 2
+  },
+  "minors": [
+    "rollback-2.41.1.ps1 does not include NSIS post-install Au_*.exe drain or explicit relock reminder after -Execute",
+    "verify-2.41.1-l15.py funcs dict collapses 105 duplicate-named pclntab entries (258383 vs 258488 ftab entries); independent scan over all 258488 entries confirmed 0 aliasing",
+    "swap-2.41.1.ps1 unregisters swap task after post-swap-verify.py; if post-swap-verify fails post-commit, swap task remains for manual cleanup"
+  ],
+  "residual_unverified_offline": [
+    "live post-swap language_server.exe auth (GetAuthStatus/HasAuthToken) and Hub env",
+    "live 45/45 ReadProcessMemory loaded spans and 2.41.1 app.asar/toast-overlay startup",
+    "live Keeper double-run zero-write, Sentinel issues=0, and UAC patch-lock 32/32 relock",
+    "L14E codeassistclient.printDebugInfoFields live upstream response",
+    "L15 600s/1800s live idle cache eviction over >600s/1800s window",
+    "live L11 runtime SetStep throttle, live L13A current-turn SQLite prune, and physical SSD write delta"
+  ]
+}

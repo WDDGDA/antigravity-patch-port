@@ -1,0 +1,34 @@
+{
+  "auditor_conversation_id": "139adacd-a73b-4cc5-87d5-18fd355120a8",
+  "auditor_model": "pro",
+  "verdict": "GO",
+  "audited_at_utc": "2026-12-12T14:03:51.269744+00:00",
+  "version": "2.40.0",
+  "candidate_sha256": "91f6cd80364a23a607d5a07d3a02e90a98be7cd844dbbc9b5b8d338dcfd94a4e",
+  "live_ls_pid": 23688,
+  "loaded_spans_verified": "48/48",
+  "live_gomemlimit": "1536MiB",
+  "live_auth_ok": true,
+  "live_dbs_4096": "1819/1819",
+  "keeper_zero_write_verified": true,
+  "monitoring_tasks_healthy": true,
+  "shortcuts_and_overlay_verified": true,
+  "rollback_anchors_verified": true,
+  "skill_update_verified": false,
+  "blockers": [],
+  "majors": [],
+  "minors": [
+    "SKILL.md §3/§4/§8 (lines 64, 73-75, 103) still reference legacy split-suite filenames (patch/verify-<ver>-pagesize.py, patch-<ver>-summary.py) and tools incompatible with 2.40.0: measure_production_io.py 0 fails on 2.40.0 with AttributeError ('PRE_LO') because patch-2.40.0-l15.py has no 'summary' attribute, and check-conversation-dbs.py:12 uses '?mode=ro' without '&immutable=1' contradicting SKILL.md line 102.",
+    "SKILL.md 15-layer table lines 28, 36, and 37 retain pre-2.40.0 layout notes (30.0s trampoline in L6, Store+0x8c/StoreClient+0x74/L14C in L14, and 2.39.0 VAs 0x141c81f20/0x141c81f40 + pcsp 0x606e in L15) instead of marking them historical vs 2.40.0 flushBatchWithFinal (+0x181/+0x1a9..+0x1ac), native L14C/L4b retirements, and 2.40.0 TTL VAs (0x14294df40/0x14294df60, pcsp 0x1a40).",
+    "Antigravity.exe PID 15688 is an ELECTRON_RUN_AS_NODE=1 sidecar (sidecar_sdk/register_loader.js under cmd.exe PPID 19924 -> LS 23688) carrying GOMEMLIMIT=1536MiB; post-swap-verify.py labels it 'browser' without '--force-prefers-reduced-motion', whereas the actual Electron browser main process PID 37136 carries both '--force-prefers-reduced-motion' and GOMEMLIMIT=1536MiB.",
+    "Live conversation database count incremented from 1818 (full-databases.json) to 1819 during post-swap operation; the newly created DB also uses 4096-byte pages and retains both idx_steps_status and idx_steps_step_type."
+  ],
+  "still_unverified": [
+    "L15LiveEvictionObservation (600s genMetadataCache and 1800s stepCache live idle eviction in production)",
+    "PhysicalWriteReduction (long-horizon 12-24h physical disk write and RSS reduction under GOMEMLIMIT=1536MiB + L15)",
+    "L3 runtime Windows-drive GrepSearch RPC",
+    "L7 runtime breakaway child spawn (0x2800)",
+    "L11 runtime streaming (15,8)/(132,2) throttle",
+    "L14E printDebugInfoFields live Code Assist HTTPS response"
+  ]
+}

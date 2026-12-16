@@ -1,0 +1,57 @@
+{
+  "static": "producer-checked",
+  "generator_imported": false,
+  "candidate_structures_independently_parsed": true,
+  "version": "2.41.1",
+  "layer_count": 15,
+  "source_sha256": "2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8",
+  "candidate_sha256": "8867ed9b422e971823c68266b33b11e2783d9f5cdb5ac6f20e2715c38ff48f12",
+  "size": 239346328,
+  "changed_bytes": 8135,
+  "ranges": 45,
+  "restore_matches_baseline": true,
+  "reloc_entries_checked": 1143098,
+  "reloc_collisions": 0,
+  "go_functions_scanned_for_pctab_aliasing": 258383,
+  "pctab_aliasing_collisions": 0,
+  "flush_batch_calls_metadata_verified": 65,
+  "layers_verified": {
+    "l1_login_dual_predicate": true,
+    "l2_logprogress_retired_native_append": true,
+    "l3_grep_windows_drive": true,
+    "l4a_store_persist_dedup_and_gc_maps": true,
+    "l4b_schedulesync_retired_native_sync": true,
+    "l5_page_size_4096": true,
+    "l6_l14a_ticker_2s_and_flush_batch_1800s": true,
+    "l7_uac_breakaway_0x2800": true,
+    "l8_accept_retry_wsa_10053_10054": true,
+    "l9_clearcut_telemetry_disabled": true,
+    "l10_fts5_disabled_and_wal_3800": true,
+    "l11_l13b_setstep_stream_throttle": true,
+    "l12_explicit_metadata_immediate_flush": true,
+    "l13a_gen_metadata_disk_prune_scheme_a": true,
+    "l14b_skip_transcript_chunks": true,
+    "l14c_agentapi_bat_retired_native": true,
+    "l14d_sqlite_idle_1800s": true,
+    "l14e_csrf_and_debug_info_silenced": true,
+    "l15_cache_ttl_600s_1800s_flags_he": true
+  },
+  "l15_lea_callers": {
+    "step_cache_ttl_fm": [
+      "trajectorystore.(*SqliteStore).creationOptions+0xaf"
+    ],
+    "gen_metadata_cache_ttl_fm": [
+      "trajectorystore.(*SqliteStore).creationOptions+0x145"
+    ],
+    "creation_options_callers": [
+      "trajectorystore.(*SqliteStore).Create+0x1e8",
+      "trajectorystore.(*SqliteStore).Create+0x28e",
+      "trajectorystore.(*SqliteStore).Load+0x310",
+      "trajectorystore.(*SqliteStore).Load+0x348"
+    ]
+  },
+  "native_behavior": "unverified",
+  "physical_write_reduction": "unverified",
+  "l15_live_600s_1800s_eviction_observation": "unverified",
+  "installed": false
+}
